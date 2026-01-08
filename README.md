@@ -1,36 +1,204 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Planexa - Project Management Platform
 
-## Getting Started
+A modern Jira-like project management tool built with Next.js 16, Prisma, and Clerk authentication.
 
-First, run the development server:
+## ⚠️ SECURITY WARNING
+
+**CRITICAL:** Before deploying or sharing this repository:
+1. **NEVER commit `.env` files** - They contain sensitive credentials
+2. **Rotate all credentials** if `.env` was previously committed
+3. Use `.env.example` as a template and create your own `.env.local`
+4. Check Git history for leaked secrets and remove them
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16.1.1 (App Router)
+- **Database:** PostgreSQL with Prisma ORM
+- **Authentication:** Clerk
+- **UI:** Tailwind CSS v4, Radix UI
+- **Drag & Drop:** @hello-pangea/dnd
+- **Forms:** React Hook Form + Zod
+
+## 📋 Prerequisites
+
+- Node.js 18+ 
+- PostgreSQL database (Neon, Supabase, or local)
+- Clerk account for authentication
+
+## 🚀 Getting Started
+
+### 1. Clone and Install
+
+```bash
+git clone <your-repo-url>
+cd planexa
+npm install
+```
+
+### 2. Environment Setup
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Fill in your actual credentials in `.env`:
+- Get Clerk keys from [clerk.com](https://clerk.com)
+- Get database URL from your PostgreSQL provider
+
+### 3. Database Setup
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 4. Run Development Server
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+planexa/
+├── app/                    # Next.js App Router pages
+│   ├── (auth)/            # Authentication pages
+│   ├── (main)/            # Main application pages
+│   └── api/               # API routes (if any)
+├── actions/               # Server Actions
+│   ├── issues.ts          # Issue CRUD operations
+│   ├── projects.ts        # Project management
+│   ├── sprint.ts          # Sprint operations
+│   └── organization.ts    # Organization queries
+├── components/            # React components
+│   ├── ui/               # Reusable UI components
+│   └── ...               # Feature components
+├── lib/                  # Utilities and configurations
+├── prisma/               # Database schema and migrations
+├── hooks/                # Custom React hooks
+└── public/               # Static assets
+```
 
-## Learn More
+## 🔐 Security Best Practices
 
-To learn more about Next.js, take a look at the following resources:
+### Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**NEVER commit these files:**
+- `.env`
+- `.env.local`
+- `.env.production`
+- Any file containing credentials
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Always use `.env.example`** as a template without real credentials.
 
-## Deploy on Vercel
+### Before Production Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] Rotate all API keys and secrets
+- [ ] Enable CORS restrictions
+- [ ] Set up rate limiting
+- [ ] Configure CSP headers in `next.config.ts`
+- [ ] Enable HTTPS only
+- [ ] Set up error monitoring (Sentry)
+- [ ] Configure database backups
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚢 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub (ensure `.env` is NOT committed)
+2. Import project in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
+
+### Environment Variables Needed:
+```
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+CLERK_SECRET_KEY
+DATABASE_URL
+NEXT_PUBLIC_CLERK_SIGN_IN_URL
+NEXT_PUBLIC_CLERK_SIGN_UP_URL
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL
+```
+
+## 🧪 Testing
+
+```bash
+# Run tests (when implemented)
+npm test
+
+# Run linting
+npm run lint
+```
+
+## 📝 Features
+
+- ✅ Organization-based multi-tenancy
+- ✅ Project management with custom keys
+- ✅ Sprint planning and tracking
+- ✅ Kanban board with drag & drop
+- ✅ Issue creation and management
+- ✅ Role-based access control
+- ✅ Real-time updates
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## ⚠️ Known Issues & Limitations
+
+- No real-time collaboration yet
+- Missing automated tests
+- No file attachments
+- No notifications system
+- Pagination not implemented on all lists
+
+## 📄 License
+
+This project is private and proprietary.
+
+## 🆘 Support
+
+For issues and questions, please open a GitHub issue.
+
+---
+
+## 🔧 Development Commands
+
+```bash
+# Development
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+
+# Database
+npx prisma studio    # Open Prisma Studio
+npx prisma generate  # Generate Prisma Client
+npx prisma db push   # Push schema to database
+npx prisma migrate dev  # Create and apply migration
+```
+
+## 🎨 UI Components
+
+Built with:
+- **Radix UI** - Accessible component primitives
+- **Tailwind CSS v4** - Utility-first styling
+- **Lucide Icons** - Beautiful icon set
+- **React Hook Form** - Form state management
+- **Zod** - Schema validation
+
+---
+
+**Built with ❤️ using Next.js**
