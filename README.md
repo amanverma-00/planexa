@@ -2,14 +2,6 @@
 
 A modern Jira-like project management tool built with Next.js 16, Prisma, and Clerk authentication.
 
-## ⚠️ SECURITY WARNING
-
-**CRITICAL:** Before deploying or sharing this repository:
-1. **NEVER commit `.env` files** - They contain sensitive credentials
-2. **Rotate all credentials** if `.env` was previously committed
-3. Use `.env.example` as a template and create your own `.env.local`
-4. Check Git history for leaked secrets and remove them
-
 ## 🛠️ Tech Stack
 
 - **Framework:** Next.js 16.1.1 (App Router)
